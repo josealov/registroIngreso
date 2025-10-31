@@ -1,0 +1,115 @@
+<ion-header [translucent]="true" class="ion-no-border header-style">
+  <ion-toolbar class="toolbar-style">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="title-style">Puebla Capital</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="actualizaLista()">
+        <ion-icon name="sync"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding content-style">    
+
+      <div class="div-logo">
+        <img src="assets/img/logo.png" alt="Logo Puebla Capital" class="app-logo" />
+      </div>
+
+    <!-- <br><br><br>
+    <div class="qr-scanner-area">
+      <div class="logo-wrapper" role="img" aria-label="Logo QR">
+        <img src="assets/img/codigo-qr.png" alt="Logo QR" class="qr-button"  (click)="scanQr()"/>
+      </div>
+    </div> -->
+
+<ion-list lines="full">
+
+<ion-searchbar 
+  #searchBar
+  placeholder="Buscar por nombre..." 
+  [debounce]="500" 
+  (ionInput)="filtrarLista($event)" 
+  animated>
+</ion-searchbar>
+
+
+    
+    <div *ngFor="let invitado of (listaPersonasFiltrada || invitados)">
+   <ion-item-sliding>
+    <ion-item  *ngIf="invitado.id_ingresado==2 || invitado.id_ingresado==1" class="ion-activatable">
+      
+      <ion-avatar slot="start" class="user-avatar-image"> 
+        <img src="assets/img/hombre.png" alt="Avatar del usuario" />
+      </ion-avatar>
+
+      <ion-label>
+        <h2>{{ invitado.nombre }}</h2>
+      </ion-label>
+      
+      <ion-label class="asiento-data ion-text-center">
+        <p>{{ invitado.asiento }}</p>
+      </ion-label>
+      
+      <ion-badge *ngIf="invitado.id_ingresado==1"
+        slot="end"
+        color="success"
+        class="estatus-badge">
+        Ingresado
+      </ion-badge>
+
+            
+      <ion-badge *ngIf="invitado.id_ingresado==2"
+        slot="end"
+        color="danger"
+        class="estatus-badge">
+        Sin ingresar
+      </ion-badge>
+      
+    </ion-item>
+    <ion-item-options>
+      <!-- Mostrar checkmark-circle-outline SOLO si id_ingresado NO es 1 -->
+      <ion-item-option 
+        *ngIf="invitado.id_ingresado == 2"
+        color="success" 
+        (click)="cambioEstatus(invitado)">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+      </ion-item-option>
+      
+      <!-- Mostrar close-circle-outline SOLO si id_ingresado NO es 2 -->
+      <ion-item-option 
+        *ngIf="invitado.id_ingresado == 1"
+        color="danger" 
+        (click)="cambioEstatus(invitado)">
+        <ion-icon name="close-circle-outline"></ion-icon>
+      </ion-item-option>
+    </ion-item-options>
+  </ion-item-sliding>
+    </div>
+
+
+  </ion-list>
+
+
+
+<ion-fab slot="fixed" horizontal="center" vertical="bottom">
+  <ion-fab-button>
+    <ion-icon name="ellipsis-vertical"></ion-icon>
+  </ion-fab-button>
+
+<ion-fab-list side="top">
+      <ion-fab-button color="danger" (click)="cerrarSesion()"> 
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-fab-button>
+      <!-- <ion-fab-button color="tertiary" (click)="deshacerCheckIn()">
+        <ion-icon name="close-circle-outline"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button color="secondary" (click)="verDatos()">
+        <ion-icon name="eye-outline"></ion-icon>
+      </ion-fab-button> -->
+    </ion-fab-list>
+</ion-fab>
+
+</ion-content>

@@ -1,0 +1,7 @@
+{
+  "name": "registroIngreso",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

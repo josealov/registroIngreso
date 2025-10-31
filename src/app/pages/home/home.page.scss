@@ -1,0 +1,182 @@
+/* src/app/pages/home/home.page.scss */
+
+:root {
+  --puebla-blue: #0A3D62;
+  --puebla-light-blue: #1A5276;
+  --puebla-yellow: #FFC300;
+  --puebla-gray-bg: #f4f6f9;
+  --puebla-text-dark: #333333;
+  --puebla-accent-teal: #00bcd4; // Un color adicional para deshacer check-in, por ejemplo
+}
+
+ion-list-header {
+  min-height: 48px;
+  padding-left: 16px;
+  font-weight: bold;
+  
+  ion-label {
+    font-size: 0.8em; 
+    color: var(--ion-color-medium-shade);
+    
+    // ANCHOS PARA LAS TRES COLUMNAS DE DATOS
+    
+    // Columna Asiento (Cabecera)
+    &.asiento-header {
+      min-width: 80px; // Aumentado de 70px a 80px para dar más espacio
+      max-width: 80px; // Aumentado de 70px a 80px
+      padding: 0 5px 0 0; // Agregamos más padding a la derecha
+      text-align: center;
+      white-space: nowrap; 
+    }
+    
+    // Columna Estatus (Cabecera)
+    &.estatus-header {
+      min-width: 90px;
+      max-width: 90px;
+      text-align: end; 
+    }
+  }
+}
+
+
+  .app-logo{
+  width: 50%; 
+  height: auto;
+    display: flex;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center; /* Centra verticalmente */
+  }
+
+
+  .div-logo{
+  width: 100%; 
+  height: auto;
+    display: flex;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center; /* Centra verticalmente */
+  }
+
+// 🟢 NUEVOS ESTILOS PARA EL HEADER
+ion-header {
+  // Opcional: remover la sombra de Ionic
+  --box-shadow: none; 
+}
+
+ion-toolbar {
+  // 🟢 Fondo del Toolbar con el color #7d2447
+  --background: #7d2447; 
+  // 🟢 Color de los botones e íconos a blanco
+  color: white; 
+  
+}
+
+// Asegura que el título también sea blanco
+ion-title {
+  color: white; 
+  font-weight: 600; // Opcional: para que se vea más sólido
+}
+
+// Si usas ion-button individualmente en el header
+ion-button {
+  --color: white; // Asegura que los íconos/texto de los botones sean blancos
+}
+
+.title-style {
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1.2em;
+}
+
+ion-menu-button {
+  color: white;
+}
+
+ion-button[routerlink="/historial"] {
+  --color: white;
+}
+
+// Estilos del contenido principal
+.content-style {
+  --background: var(--puebla-gray-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center; // Centra el contenido verticalmente
+  align-items: center;    // Centra el contenido horizontalmente
+}
+
+// .main-content {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   justify-content: center;
+//   text-align: center;
+//   height: 100%; // Asegura que ocupe el espacio disponible para centrar
+//   width: 100%;
+//   max-width: 500px; // Limita el ancho en pantallas grandes
+//   padding: 20px;
+// }
+
+.qr-scanner-area {
+  margin-bottom: 50px; // Espacio inferior para los botones flotantes
+}
+
+.qr-button {
+  --background: var(--puebla-blue); // Fondo azul principal
+  --background-activated: var(--puebla-light-blue);
+  --color: white;
+  width: 200px;  // Tamaño fijo del botón
+  height: 200px; // Tamaño fijo del botón
+  border-radius: 20px; // Bordes más redondeados
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); // Sombra para que resalte
+  margin: auto; // Centra el botón
+}
+
+.qr-icon {
+  font-size: 8em; // Icono grande
+  margin-bottom: 10px;
+}
+
+.qr-text {
+  font-size: 1.4em;
+  font-weight: 600;
+}
+
+// Estilos de los botones flotantes (FAB)
+.fab-group {
+  margin-bottom: 20px; // Espacio desde el borde inferior
+  margin-right: 20px; // Espacio desde el borde derecho
+}
+
+.fab-button-main {
+  --background: var(--puebla-blue); // Botón principal del FAB
+  --background-activated: var(--puebla-light-blue);
+}
+
+ion-fab-list {
+  ion-fab-button {
+    margin-bottom: 10px; // Espacio entre los botones de la lista
+  }
+  // Botones de acción específicos
+  ion-fab-button[color="secondary"] {
+    --background: var(--puebla-blue); // Color para "Ver Datos"
+    --background-activated: var(--puebla-light-blue);
+  }
+  ion-fab-button[color="tertiary"] {
+    --background: var(--puebla-accent-teal); // Color para "Deshacer Check-in"
+    --background-activated: darken(var(--puebla-accent-teal), 10%);
+  }
+
+  ion-fab{
+   --background: #7d2447;
+   --background-activated: #7d2447;
+  }
+
+
+
+
+}

@@ -1,0 +1,67 @@
+<ion-content [fullscreen]="true" class="ion-padding content-style">
+  <div class="login-container">
+
+
+
+
+    <div class="logo-area" aria-hidden="false">
+      <div class="logo-wrapper" role="img" aria-label="Logo Puebla Capital">
+        <img src="assets/img/logo.png" alt="Logo Puebla Capital" class="app-logo" />
+      </div>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()" class="login-form-card" novalidate>
+
+      <ion-item class="input-item-style ion-margin-top">
+        <ion-input type="text" label="USUARIO:" formControlName="user" required></ion-input>
+      </ion-item>
+
+      <div *ngIf="loginForm.get('user')?.invalid && (loginForm.get('user')?.dirty || loginForm.get('user')?.touched)" class="error-message">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <span *ngIf="loginForm.get('user')?.errors?.['required']">El usuario es obligatorio.</span>
+      </div>
+
+      <ion-item class="input-item-style ion-margin-top">
+        <ion-input type="password" label="PASSWORD:" formControlName="password" color="danger" required>
+          <ion-input-password-toggle color="#7d2447" slot="end"></ion-input-password-toggle>
+        </ion-input>
+      </ion-item>
+      
+
+      <div *ngIf="loginForm.get('password')?.invalid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)" class="error-message">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <span *ngIf="loginForm.get('password')?.errors?.['required']">La contraseña es obligatoria.</span>
+        <span *ngIf="loginForm.get('password')?.errors?.['pattern']">Debe tener al menos 3 caracteres.</span>
+      </div>
+
+      <ion-button class="login-button-style" expand="block" type="submit" [disabled]="loginForm.invalid">Ingresar
+        <ion-icon slot="end" name="log-in-outline"></ion-icon>
+      </ion-button>
+
+    </form>
+
+    <div class="logo-area" aria-hidden="false">
+      <div class="logo-wrapper" role="img" aria-label="Logo Informe">
+        <img src="assets/img/logo_informe.png" alt="Logo Informe" class="app-logo-informe" />
+      </div>
+    </div>
+
+    <div class="logo-area" aria-hidden="false">
+      <div class="logo-wrapper" role="img" aria-label="Pleca">
+        <img src="assets/img/pleca.png" alt="Pleca" class="app-pleca" />
+      </div>
+    </div>
+
+
+  </div>
+</ion-content>
+
+<!-- Footer fijo en la parte inferior -->
+<ion-footer class="app-footer">
+
+    <div class="footer-content">
+      <span class="version">Versión 1.0.0</span>
+      <span class="legend"><b>Gobierno de la Ciudad de Puebla 2024-2027</b></span>
+    </div>
+
+</ion-footer>

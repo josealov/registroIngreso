@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goHome()">
+        <ion-icon slot="icon-only" color="white" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Detalle de Invitados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ion-searchbar 
+  placeholder="Buscar por nombre..." 
+  [debounce]="500" 
+  (ionInput)="filtrarLista($event)" 
+  animated>
+</ion-searchbar>
+
+  <ion-list lines="full">
+    
+    <ion-item *ngFor="let persona of listaPersonasFiltrada"> 
+      
+      <ion-avatar slot="start" class="user-avatar-image"> 
+        <img src="assets/img/hombre.png" alt="Avatar del usuario" />
+      </ion-avatar>
+
+      <ion-label>
+        <h2>{{ persona.nombre }}</h2>
+      </ion-label>
+      
+      <ion-label class="asiento-data ion-text-center">
+        <p>{{ persona.asiento }}</p>
+      </ion-label>
+      
+      <ion-badge 
+        slot="end" 
+        [color]="persona.estatus === 'Ingresado' ? 'success' : 'danger'"
+        class="estatus-badge">
+        {{ persona.estatus }}
+      </ion-badge>
+      
+    </ion-item>
+  </ion-list>
+
+</ion-content>
